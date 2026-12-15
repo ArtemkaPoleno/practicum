@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { isAccountRole, roleHome } from '../account/roles';
 import { apiDelete, apiGet, apiPost, apiPut, ApiError, getTransportTypes, mediaUrl } from '../services/api';
 import { authStore } from '../stores/auth';
 import type { AuthUser, TransportType, Vehicle } from '../types/api';
@@ -204,7 +205,7 @@ onMounted(() => {
         <h1>Профиль</h1>
         <p>Личные данные, роли и техника, привязанная к аккаунту.</p>
       </div>
-      <RouterLink class="button button-outline" to="/orders">Мои заказы</RouterLink>
+      <RouterLink class="button button-outline" :to="isAccountRole(user?.active_role) ? roleHome(user.active_role) : '/cabinet/customer'">Кабинет роли</RouterLink>
     </div>
 
     <p v-if="successMessage" class="success-banner" role="status">{{ successMessage }}</p>

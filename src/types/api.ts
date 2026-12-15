@@ -50,6 +50,7 @@ export interface AuthUser {
   surname: string;
   patronymic?: string | null;
   phone: string;
+  avatar?: string | null;
   active_role: 'customer' | 'driver' | 'loader' | 'admin' | string;
   roles?: Array<{ id: number; name: string }>;
   driver_license?: DriverLicense | null;

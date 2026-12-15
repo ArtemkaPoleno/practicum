@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { isAccountRole, roleHome } from '../../account/roles';
 import { authStore } from '../../stores/auth';
 
 const region = ref('Москва и область');
@@ -10,6 +11,7 @@ const router = useRouter();
 const isSignedIn = computed(() => authStore.state.token);
 const accountName = computed(() => authStore.state.user?.name || 'Профиль');
 const activeRole = computed(() => authStore.state.user?.active_role);
+const cabinetLink = computed(() => (isAccountRole(activeRole.value) ? roleHome(activeRole.value) : '/profile'));
 
 async function signOut(): Promise<void> {
   logoutError.value = '';
@@ -66,12 +68,13 @@ async function signOut(): Promise<void> {
         <a href="/#prices" @click="isMenuOpen = false">Цены</a>
         <RouterLink v-if="isSignedIn && activeRole === 'customer'" to="/driver-search" @click="isMenuOpen = false">Найти водителя</RouterLink>
         <RouterLink v-if="isSignedIn && activeRole === 'driver'" to="/driver-line" @click="isMenuOpen = false">Линия</RouterLink>
+        <RouterLink v-if="isSignedIn" :to="cabinetLink" @click="isMenuOpen = false">Кабинет</RouterLink>
         <RouterLink v-if="isSignedIn" to="/orders" @click="isMenuOpen = false">Мои заказы</RouterLink>
       </nav>
 
       <div class="header-actions">
         <template v-if="isSignedIn">
-          <RouterLink class="button button-outline account-link" to="/profile">{{ accountName }}</RouterLink>
+          <RouterLink class="button button-outline account-link" :to="cabinetLink">{{ accountName }}</RouterLink>
           <button class="button button-yellow" type="button" @click="signOut">Выйти</button>
         </template>
         <template v-else>

@@ -1,23 +1,21 @@
-<template>
-  <section class="workspace-page section-wrap">
-    <div class="workspace-heading">
-      <div>
-        <p class="eyebrow eyebrow-dark">Личный кабинет</p>
-        <h1>Кошелёк</h1>
-        <p>Баланс, пополнения и выплаты по заказам.</p>
-      </div>
-      <RouterLink class="button button-outline" to="/orders">Мои заказы</RouterLink>
-    </div>
+<script setup lang="ts">
+import { onBeforeMount } from 'vue';
+import { useRouter } from 'vue-router';
+import { roleHome } from '../account/roles';
+import { sessionRole } from '../account/session';
 
-    <div class="wallet-unavailable workspace-card">
-      <span class="wallet-symbol">₽</span>
-      <h2>Кошелёк пока не подключён к API</h2>
-      <p>В текущем бэкенде нет маршрутов для баланса, пополнения и вывода средств. Когда они появятся, подключим операции здесь.</p>
-      <div class="wallet-actions">
-        <button class="button button-yellow" type="button" disabled>Пополнить</button>
-        <button class="button button-outline" type="button" disabled>Вывести</button>
-      </div>
-      <RouterLink class="text-link" to="/orders">Вернуться к заказам <span>→</span></RouterLink>
-    </div>
-  </section>
+const router = useRouter();
+
+onBeforeMount(() => {
+  const role = sessionRole();
+  if (role === 'customer' || role === 'driver' || role === 'loader') {
+    void router.replace(`${roleHome(role)}/wallet`);
+    return;
+  }
+  void router.replace(role === 'admin' ? roleHome('admin') : { name: 'login', query: { redirect: '/wallet' } });
+});
+</script>
+
+<template>
+  <p class="section-wrap cabinet-copy">Открываем кошелёк вашей роли…</p>
 </template>

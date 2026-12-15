@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { isAccountRole, roleHome } from '../account/roles';
 import { ApiError } from '../services/api';
 import { authStore } from '../stores/auth';
 import { formatPhoneInput, toE164 } from '../utils/phone';
@@ -28,7 +29,9 @@ async function submit(): Promise<void> {
     });
 
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '';
-    const destination = redirect.startsWith('/') ? redirect : '/profile';
+    const role = authStore.state.user?.active_role;
+    const fallback = isAccountRole(role) ? roleHome(role) : '/profile';
+    const destination = redirect.startsWith('/') ? redirect : fallback;
     await router.replace(destination);
   } catch (error) {
     errorMessage.value = error instanceof ApiError

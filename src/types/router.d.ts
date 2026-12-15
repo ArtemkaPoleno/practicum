@@ -6,6 +6,7 @@ declare module 'vue-router' {
     description?: string;
     features?: string[];
     requiresAuth?: boolean;
-    requiredRole?: 'customer' | 'driver';
+    requiredRole?: 'customer' | 'driver' | 'loader' | 'admin';
+    area?: 'customer' | 'driver' | 'loader' | 'admin';
   }
 }

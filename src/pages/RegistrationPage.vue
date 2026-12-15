@@ -140,8 +140,9 @@ async function submit(): Promise<void> {
       }
     }
 
+    const cabinet = role.value === 'driver' ? 'driver-home' : role.value === 'loader' ? 'loader-home' : 'customer-home';
     await router.replace({
-      name: 'profile',
+      name: cabinet,
       ...(onboardingNotice ? { query: { notice: onboardingNotice } } : {}),
     });
   } catch (error) {

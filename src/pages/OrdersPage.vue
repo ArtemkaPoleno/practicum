@@ -15,6 +15,13 @@ interface OrderDraft {
   offerDuration: number | null;
 }
 
+const props = withDefaults(defineProps<{
+  audience?: 'customer' | 'driver' | 'loader';
+  embedded?: boolean;
+}>(), {
+  embedded: false,
+});
+
 const route = useRoute();
 const activeOrders = ref<Order[]>([]);
 const archivedOrders = ref<Order[]>([]);
@@ -29,8 +36,8 @@ const activeTab = ref<'active' | 'archive'>('active');
 const offeringOrderId = ref<number | null>(null);
 const offerDrafts = reactive<Record<number, OrderDraft>>({});
 const user = computed(() => authStore.state.user);
-const isDriver = computed(() => user.value?.active_role === 'driver');
-const isLoader = computed(() => user.value?.active_role === 'loader');
+const isDriver = computed(() => (props.audience || user.value?.active_role) === 'driver');
+const isLoader = computed(() => (props.audience || user.value?.active_role) === 'loader');
 const vehicles = computed<Vehicle[]>(() => user.value?.vehicles || []);
 const createdOrderId = computed(() => String(route.query.created || ''));
 
@@ -131,7 +138,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="workspace-page section-wrap">
+  <section :class="embedded ? 'cabinet-orders' : 'workspace-page section-wrap'">
     <div class="workspace-heading">
       <div>
         <p class="eyebrow eyebrow-dark">Личный кабинет</p>
