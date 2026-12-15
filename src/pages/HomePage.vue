@@ -79,6 +79,7 @@ onMounted(() => {
     <nav class="quick-nav" aria-label="Разделы главной страницы">
       <a href="#vehicles">Найти спецтехнику</a>
       <a href="#prices">Цены</a>
+      <RouterLink to="/carshare">Техника</RouterLink>
       <a href="#news">Новости</a>
       <a href="#reviews">Отзывы</a>
     </nav>

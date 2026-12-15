@@ -25,10 +25,17 @@ export default defineConfig(({ mode }) => {
         '/price-list': apiProxy,
         '/articles': apiProxy,
         '/reviews': apiProxy,
+        '/fleet': apiProxy,
         '/storage': {
           target,
           changeOrigin: true,
           secure: true,
+        },
+        '/osrm': {
+          target: 'https://router.project-osrm.org',
+          changeOrigin: true,
+          secure: true,
+          rewrite: (path: string) => path.replace(/^\/osrm/, ''),
         },
       },
     },

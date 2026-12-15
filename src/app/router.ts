@@ -12,6 +12,7 @@ import DriverLinePage from '../pages/DriverLinePage.vue';
 import OrdersPage from '../pages/OrdersPage.vue';
 import ProfilePage from '../pages/ProfilePage.vue';
 import WalletPage from '../pages/WalletPage.vue';
+import CarsharePage from '../pages/CarsharePage.vue';
 import CustomerLayout from '../pages/customer/CustomerLayout.vue';
 import CustomerHomePage from '../pages/customer/CustomerHomePage.vue';
 import CustomerOrdersPage from '../pages/customer/CustomerOrdersPage.vue';
@@ -47,6 +48,7 @@ export const router = createRouter({
         { path: 'login', name: 'login', component: LoginPage },
         { path: 'register', name: 'register', component: RegistrationPage },
         { path: 'calculator', name: 'calculator', component: CalculatorPage },
+        { path: 'carshare', name: 'carshare', component: CarsharePage },
         {
           path: 'driver-search',
           name: 'driver-search',

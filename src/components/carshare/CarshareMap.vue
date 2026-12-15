@@ -1,0 +1,319 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { statusLabels, type FleetCar, type FleetFeed } from '../../carshare/types';
+import { loadYandexMaps, type YandexMap, type YandexPolyline } from '../../carshare/yandex';
+
+const props = defineProps<{
+  feed: FleetFeed;
+  visibleIds: string[];
+  selectedId: string | null;
+}>();
+
+const emit = defineEmits<{ select: [id: string] }>();
+
+const mapHost = ref<HTMLElement | null>(null);
+const markerHost = ref<HTMLElement | null>(null);
+const popupEl = ref<HTMLElement | null>(null);
+const loading = ref(true);
+const errorMessage = ref('');
+const note = ref('');
+const routeInfo = ref('');
+const routeBusy = ref(false);
+const userPoint = ref<{ lat: number; lon: number } | null>(null);
+const nodes = new Map<string, HTMLElement>();
+let yandex: Awaited<ReturnType<typeof loadYandexMaps>> | null = null;
+let routeLine: YandexPolyline | null = null;
+let userMarker: HTMLElement | null = null;
+let watchId = 0;
+const selectedCar = computed(() => {
+  if (!props.selectedId) return null;
+  return props.feed.cars().find((car) => car.id === props.selectedId) ?? null;
+});
+
+watch(() => props.selectedId, () => {
+  note.value = '';
+  clearRoute();
+});
+let map: YandexMap | null = null;
+let frame = 0;
+
+function project(lat: number, lon: number, rect: DOMRect): [number, number] | null {
+  if (!map) return null;
+  const projection = map.options.get('projection');
+  if (!projection) return null;
+  const global = projection.toGlobalPixels([lat, lon], map.getZoom());
+  const page = map.converter.globalToPage(global);
+  return [page[0] - rect.left, page[1] - rect.top];
+}
+
+function ensure(car: FleetCar, host: HTMLElement): HTMLElement {
+  const existing = nodes.get(car.id);
+  if (existing) return existing;
+  const node = document.createElement('div');
+  node.className = 'car-marker';
+  node.innerHTML = `<button type="button" class="car-marker__hit">
+    <span class="car-marker__ring"></span>
+    <img class="car-marker__sprite" src="${car.image}" alt="" />
+    <span class="car-marker__plate"></span>
+  </button>`;
+  const button = node.querySelector('button');
+  const plate = node.querySelector('.car-marker__plate');
+  if (button) button.setAttribute('aria-label', `${car.model}, ${car.plate}`);
+  if (plate) plate.textContent = car.plate.split(' ')[0] || car.plate;
+  button?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    emit('select', car.id);
+  });
+  host.appendChild(node);
+  nodes.set(car.id, node);
+  return node;
+}
+
+function facingTransform(node: HTMLElement, bearing: number, zoom: number): string {
+  const east = Math.sin((bearing * Math.PI) / 180);
+  if (east > 0.2) node.dataset.face = 'right';
+  else if (east < -0.2) node.dataset.face = 'left';
+  const flip = node.dataset.face === 'right' ? -1 : 1;
+  const size = zoom < 14 ? 0.2 : Math.min(1, 0.45 + (zoom - 14) * 0.28);
+  return `scaleX(${flip}) scale(${size})`;
+}
+
+function draw(): void {
+  frame = requestAnimationFrame(draw);
+  const host = markerHost.value;
+  if (!map || !host) return;
+  const rect = host.getBoundingClientRect();
+  if (rect.width < 2) return;
+  const zoom = map.getZoom();
+  host.classList.toggle('is-close', zoom >= 16);
+  host.classList.toggle('is-far', zoom < 14);
+  const visible = new Set(props.visibleIds);
+  if (props.selectedId) visible.add(props.selectedId);
+  const seen = new Set<string>();
+  for (const car of props.feed.cars()) {
+    if (!visible.has(car.id)) continue;
+    const point = project(car.lat, car.lon, rect);
+    if (!point) continue;
+    seen.add(car.id);
+    const node = ensure(car, host);
+    node.dataset.status = car.status;
+    node.classList.toggle('is-selected', car.id === props.selectedId);
+    node.style.transform = `translate3d(${point[0]}px, ${point[1]}px, 0)`;
+    const sprite = node.querySelector<HTMLElement>('.car-marker__sprite');
+    if (sprite) sprite.style.transform = facingTransform(node, car.bearing, zoom);
+  }
+  const popup = popupEl.value;
+  const chosen = props.selectedId
+    ? props.feed.cars().find((car) => car.id === props.selectedId)
+    : undefined;
+  if (popup && chosen) {
+    const point = project(chosen.lat, chosen.lon, rect);
+    if (point) {
+      const flip = point[0] > rect.width - 250;
+      const x = point[0] + (flip ? -230 : 28);
+      const y = Math.min(Math.max(8, point[1] - 24), rect.height - 168);
+      popup.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+  }
+  for (const [id, node] of nodes) {
+    if (seen.has(id)) continue;
+    node.remove();
+    nodes.delete(id);
+  }
+  if (userMarker && userPoint.value) {
+    const point = project(userPoint.value.lat, userPoint.value.lon, rect);
+    userMarker.hidden = !point;
+    if (point) userMarker.style.transform = `translate3d(${point[0]}px, ${point[1]}px, 0)`;
+  }
+}
+
+function panTo(lat: number, lon: number, zoom?: number): void {
+  if (!map) return;
+  const nextZoom = zoom ?? Math.max(map.getZoom(), 15);
+  map.setCenter([lat, lon], nextZoom, { duration: 280 });
+}
+
+function fit(cars: Array<{ lat: number; lon: number }>): void {
+  if (!map || cars.length === 0) return;
+  if (cars.length === 1) {
+    panTo(cars[0].lat, cars[0].lon, 16);
+    return;
+  }
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+  for (const car of cars) {
+    minLat = Math.min(minLat, car.lat);
+    maxLat = Math.max(maxLat, car.lat);
+    minLon = Math.min(minLon, car.lon);
+    maxLon = Math.max(maxLon, car.lon);
+  }
+  map.setBounds([[minLat, minLon], [maxLat, maxLon]], { zoomMargin: 56, checkZoomRange: true });
+}
+
+function rememberUser(lat: number, lon: number): void {
+  userPoint.value = { lat, lon };
+}
+
+function trackUser(): void {
+  if (watchId || !navigator.geolocation) return;
+  watchId = navigator.geolocation.watchPosition(
+    (position) => rememberUser(position.coords.latitude, position.coords.longitude),
+    () => {},
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 },
+  );
+}
+
+function focusUser(): Promise<string> {
+  if (!map) return Promise.resolve('Карта ещё не открылась.');
+  if (!navigator.geolocation) return Promise.resolve('Браузер не отдал геолокацию.');
+  trackUser();
+  return new Promise((resolve) => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        rememberUser(position.coords.latitude, position.coords.longitude);
+        panTo(position.coords.latitude, position.coords.longitude, 15);
+        resolve('');
+      },
+      () => resolve('Не удалось определить местоположение.'),
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 },
+    );
+  });
+}
+
+function clearRoute(): void {
+  if (map && routeLine) map.geoObjects.remove(routeLine);
+  routeLine = null;
+  routeInfo.value = '';
+}
+
+async function buildRoute(): Promise<void> {
+  const car = selectedCar.value;
+  if (!map || !yandex || !car) return;
+  if (!userPoint.value) {
+    const message = await focusUser();
+    if (message || !userPoint.value) {
+      note.value = message || 'Разрешите геолокацию, чтобы построить маршрут.';
+      return;
+    }
+  }
+  routeBusy.value = true;
+  note.value = '';
+  try {
+    const from = userPoint.value;
+    const url = `/osrm/route/v1/driving/${from.lon},${from.lat};${car.lon},${car.lat}?overview=full&geometries=geojson`;
+    const response = await fetch(url);
+    const payload = await response.json() as {
+      routes?: Array<{ distance: number; duration: number; geometry: { coordinates: number[][] } }>;
+    };
+    const route = payload.routes?.[0];
+    if (!route?.geometry?.coordinates?.length) {
+      note.value = 'Маршрут по дорогам не построился.';
+      return;
+    }
+    const coords = route.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+    clearRoute();
+    routeLine = new yandex.Polyline(coords, {}, {
+      strokeColor: '#1d4ed8',
+      strokeWidth: 5,
+      strokeOpacity: 0.85,
+    });
+    map.geoObjects.add(routeLine);
+    const bounds = routeLine.geometry.getBounds();
+    if (bounds) map.setBounds(bounds, { zoomMargin: 56, checkZoomRange: true });
+    const kilometers = route.distance / 1000;
+    const minutes = Math.max(1, Math.round(route.duration / 60));
+    routeInfo.value = `${kilometers < 10 ? kilometers.toFixed(1) : Math.round(kilometers)} км · ${minutes} мин`;
+  } catch {
+    note.value = 'Маршрут сейчас не построился.';
+  } finally {
+    routeBusy.value = false;
+  }
+}
+
+function orderSelected(): void {
+  const car = selectedCar.value;
+  if (!car || !props.feed.book(car.id)) return;
+  note.value = 'Техника занята и поехала по маршруту.';
+}
+
+function releaseSelected(): void {
+  const car = selectedCar.value;
+  if (!car || !props.feed.release(car.id)) return;
+  note.value = 'Снова свободна и стоит на месте.';
+}
+
+defineExpose({ panTo, fit, focusUser });
+
+onMounted(async () => {
+  try {
+    const ymaps = await loadYandexMaps();
+    yandex = ymaps;
+    if (!mapHost.value || !markerHost.value) return;
+    userMarker = document.createElement('div');
+    userMarker.className = 'user-marker';
+    userMarker.hidden = true;
+    userMarker.innerHTML = '<span></span><small>Вы</small>';
+    markerHost.value.appendChild(userMarker);
+    trackUser();
+    map = new ymaps.Map(mapHost.value, {
+      center: [56.85281, 53.211],
+      zoom: 15,
+      controls: [],
+    }, {
+      suppressMapOpenBlock: true,
+      yandexMapDisablePoiInteractivity: true,
+    });
+    map.controls.add('zoomControl', { size: 'small', position: { right: 12, top: 12 } });
+    frame = requestAnimationFrame(draw);
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : 'Карта не открылась.';
+  } finally {
+    loading.value = false;
+  }
+});
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame);
+  if (watchId) navigator.geolocation.clearWatch(watchId);
+  clearRoute();
+  userMarker?.remove();
+  nodes.forEach((node) => node.remove());
+  nodes.clear();
+  map?.destroy();
+  map = null;
+});
+</script>
+
+<template>
+  <div class="carshare-map-wrap">
+    <div ref="mapHost" class="carshare-map"></div>
+    <div ref="markerHost" class="carshare-markers"></div>
+    <p v-if="loading" class="carshare-map-note">Открываем карту Ижевска…</p>
+    <p v-else-if="errorMessage" class="carshare-map-note" role="alert">{{ errorMessage }}</p>
+    <div class="carshare-float">
+      <slot />
+    </div>
+    <article v-if="selectedCar" ref="popupEl" class="fleet-popup" :data-status="selectedCar.status">
+      <button class="fleet-popup-close" type="button" aria-label="Закрыть" @click="emit('select', '')">×</button>
+      <img :src="selectedCar.image" :alt="selectedCar.kindLabel" />
+      <div>
+        <strong>{{ selectedCar.model }}</strong>
+        <p>{{ selectedCar.plate }}</p>
+        <p class="fleet-popup-status">{{ statusLabels[selectedCar.status] }}</p>
+        <p>{{ selectedCar.specs.join(' · ') }}</p>
+        <p>{{ selectedCar.priceLabel }} · {{ selectedCar.landingLabel }}</p>
+        <p v-if="routeInfo" class="fleet-popup-note">{{ routeInfo }}</p>
+        <p v-if="note" class="fleet-popup-note">{{ note }}</p>
+        <button class="button button-outline" type="button" :disabled="routeBusy" @click="buildRoute">
+          {{ routeBusy ? 'Строим…' : 'Маршрут' }}
+        </button>
+        <button v-if="selectedCar.heldByDemo" class="button button-outline" type="button" @click="releaseSelected">Освободить</button>
+        <button v-else class="button button-yellow" type="button" :disabled="selectedCar.status !== 'free'" @click="orderSelected">
+          {{ selectedCar.status === 'free' ? 'Заказать' : 'Занята' }}
+        </button>
+      </div>
+    </article>
+  </div>
+</template>

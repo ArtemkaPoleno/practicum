@@ -23,6 +23,7 @@ const home = computed(() => (isAccountRole(role.value) ? roleHome(role.value) : 
         <a href="/#news">Новости</a>
         <a href="/#reviews">Отзывы</a>
         <a href="/#prices">Цены</a>
+        <RouterLink to="/carshare">Техника</RouterLink>
       </nav>
 
       <div class="footer-contact">
