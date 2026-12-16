@@ -1,0 +1,39 @@
+info:
+  name: Register (customer)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/user/register
+  body:
+    type: json
+    data: |-
+      {
+        "surname": "Иванов",
+        "name": "Сергей",
+        "patronymic": "Иванович",
+        "phone": "+79124376560",
+        "password": "secret_password",
+        "license_number": null,
+        "license_date": null,
+        "license_categories": null,
+        "has_loaders": false,
+        "loaders_count": 0
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) {
+          const data = res.getBody();
+          bru.setEnvVar("auth_token", data.access_token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

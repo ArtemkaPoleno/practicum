@@ -1,0 +1,22 @@
+info:
+  name: Admin Update
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: https://prof.itroom18.ru/api/orders/1
+  body:
+    type: json
+    data: |-
+      {
+        "status": "in_progress",
+        "vehicle_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

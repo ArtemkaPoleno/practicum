@@ -1,0 +1,32 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: https://prof.itroom18.ru/api/mode-transports
+  body:
+    type: json
+    data: |
+      {
+        "name": "Грузовой",
+        "characteristics": {
+          "max_weight": "5 тонн",
+          "dimensions": "6x2.5x3м"
+        },
+        "price_list": {
+          "category": "cargo_5t",
+          "name": "Грузовой тариф (до 5т)",
+          "price_per_km": 65.00,
+          "landing_price": 800.00,
+          "minimal_price": 4500.00
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

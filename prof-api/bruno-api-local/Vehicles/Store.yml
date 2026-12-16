@@ -1,0 +1,41 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/vehicles
+  body:
+    type: multipart-form
+    data:
+      - name: mode_transports_id
+        type: text
+        value: "6"
+        contentType: Text
+      - name: mark
+        type: text
+        value: ГАЗ
+        contentType: Text
+      - name: model
+        type: text
+        value: Next Длинная
+        contentType: Text
+      - name: vin_or_body_number
+        type: text
+        value: X677XX77
+        contentType: Text
+      - name: photo
+        type: file
+        value:
+          - F:\Mihichx\ghost.jpg
+        contentType: File
+  auth:
+    type: bearer
+    token: "{{auth_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: Login
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: https://prof.itroom18.ru/api/user/login
+  body:
+    type: json
+    data: |-
+      {
+          "phone": "+79124376560",
+          "password": "secret_password"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) {
+          const data = res.getBody();
+          bru.setEnvVar("auth_token", data.access_token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

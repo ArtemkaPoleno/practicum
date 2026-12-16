@@ -1,0 +1,22 @@
+info:
+  name: UpdateGPS
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/driver/update-gps
+  body:
+    type: json
+    data: |-
+      {
+        "latitude": 55.755826,
+        "longitude": 37.617299
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,38 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: https://prof.itroom18.ru/api/mode-transports/1
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Грузов",
+        "characteristics": {
+          "max_weight": "7 тонн",
+          "axles": 3
+        },
+        "price_list": {
+          "category": "van_5t",
+          "name": "5-тонник",
+          "billing_mode": "fixed",
+          "price_per_km": null,
+          "price_per_minute": null,
+          "min_time_minutes": null,
+          "landing_price": 700,
+          "minimal_price": 4200,
+          "urban_coefficient": 1.0,
+          "suburban_coefficient": 1.2,
+          "peak_coefficient": 1.1
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

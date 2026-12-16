@@ -1,0 +1,26 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: https://prof.itroom18.ru/api/vehicles
+  body:
+    type: json
+    data: |-
+      {
+        "mode_transports_id": 6,
+        "mark": "ГАЗ",
+        "model": "Next Длинная",
+        "vin_or_body_number": "X677XX77"
+      }
+  auth:
+    type: bearer
+    token: "{{auth_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

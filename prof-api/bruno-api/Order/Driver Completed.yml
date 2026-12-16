@@ -1,0 +1,21 @@
+info:
+  name: Driver Completed
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: https://prof.itroom18.ru/api/driver/orders/1
+  body:
+    type: json
+    data: |-
+      {
+        "status": "completed"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

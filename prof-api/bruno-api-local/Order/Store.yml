@@ -1,0 +1,32 @@
+info:
+  name: Store
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/orders
+  body:
+    type: json
+    data: |-
+      {
+        "cargo_name": "Строительные материалы",
+        "cargo_type": "non_consolidated",
+        "single_location": false,
+        "mode_transport_id": 6,
+        "route_from": "Москва, Красная площадь",
+        "route_to": "Москва, ВДНХ",
+        "route_from_lat": 55.7539,
+        "route_from_lng": 37.6208,
+        "route_to_lat": 55.8263,
+        "route_to_lng": 37.6376,
+        "pricing_zone": "city",
+        "time_segment": "normal"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

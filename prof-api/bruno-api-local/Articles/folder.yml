@@ -1,0 +1,7 @@
+info:
+  name: Articles
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

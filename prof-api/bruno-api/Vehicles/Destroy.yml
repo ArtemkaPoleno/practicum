@@ -1,0 +1,17 @@
+info:
+  name: Destroy
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: https://prof.itroom18.ru/api/vehicles/1
+  auth:
+    type: bearer
+    token: "{{auth_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,40 @@
+info:
+  name: Register (admin)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://prof.itroom18.ru/api/user/register
+  body:
+    type: json
+    data: |-
+      {
+        "surname": "Иванов",
+        "name": "Сергей",
+        "patronymic": "Иванович",
+        "phone": "+79124376552",
+        "password": "secret_password",
+        "license_number": null,
+        "license_date": null,
+        "license_categories": null,
+        "has_loaders": false,
+        "loaders_count": 0,
+        "roles": ["admin"]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) {
+          const data = res.getBody();
+          bru.setEnvVar("auth_token", data.access_token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

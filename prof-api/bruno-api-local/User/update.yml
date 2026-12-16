@@ -1,0 +1,31 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://127.0.0.1:8000/api/user
+  body:
+    type: json
+    data: |-
+      {
+        "surname": "Иванов",
+        "name": "Сергей",
+        "patronymic": "Иванович",
+        "password": "123456",
+        "license_number": "55 55 555555",
+        "license_date": "2026-06-01",
+        "has_loaders": true,
+        "loaders_count": 3,
+        "roles": ["driver"]
+      }
+  auth:
+    type: bearer
+    token: "{{auth_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
