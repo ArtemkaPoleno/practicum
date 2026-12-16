@@ -4,6 +4,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\FleetController;
 use App\Http\Controllers\DriverLineController;
 use App\Http\Controllers\DriverOrderController;
+use App\Http\Controllers\LoaderOrderController;
 use App\Http\Controllers\ModeTransportController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ReviewController;
@@ -73,6 +74,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('driver')->group(function () {
         Route::post('/driver/toggle-line', [DriverLineController::class, 'toggleLine']);
         Route::post('/driver/update-gps', [DriverLineController::class, 'updateCoordinates']);
+    });
+
+    // Заявки на услуги грузчиков: поиск и отклик (грузчик)
+    Route::middleware('loader')->prefix('loader')->group(function () {
+        Route::get('/orders', [LoaderOrderController::class, 'index']);
+        Route::get('/orders/archive', [LoaderOrderController::class, 'archive']);
+        Route::put('/orders/{order}', [LoaderOrderController::class, 'update']);
     });
 
     // Управление статьями и отзывами

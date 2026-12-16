@@ -141,6 +141,7 @@ class OrderService
         }
 
         if ($activeRole === 'loader') {
+            // Витрина поиска: свободные заявки с грузчиками + уже принятые этим грузчиком
             return $query->where('loaders_count', '>', 0)
                 ->whereIn('status', ['searching', 'offered', 'assigned', 'in_progress'])
                 ->where(function ($builder) use ($user) {
@@ -285,8 +286,12 @@ class OrderService
         return $order->fresh(['client', 'driver.driverState', 'vehicle.modeTransport', 'loader']);
     }
 
-    protected function claimLoader(User $user, Order $order): Order
+    protected function claimLoader(User $user, Order|int $order): Order
     {
+        if (is_int($order)) {
+            $order = Order::findOrFail($order);
+        }
+
         if ((int) $order->loaders_count < 1) {
             throw new LogicException('В этом заказе грузчики не нужны.');
         }
