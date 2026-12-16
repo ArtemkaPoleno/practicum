@@ -1,0 +1,258 @@
+.cabinet-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding: 28px 0 80px;
+}
+
+.cabinet-identity {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+  color: inherit;
+}
+
+.cabinet-avatar {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #ead58a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 20%, #fff6c7, transparent 42%),
+    #171717;
+  color: var(--yellow);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.cabinet-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cabinet-identity-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cabinet-kicker {
+  color: #9c8000;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cabinet-identity-copy strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabinet-phone {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabinet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cabinet-role {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f4f4f4;
+  color: #3a3a3a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cabinet-role-live {
+  background: #171717;
+  color: var(--yellow);
+}
+
+.cabinet-menu {
+  display: grid;
+  gap: 4px;
+}
+
+.cabinet-menu a,
+.cabinet-dock a {
+  border-radius: 8px;
+  color: #2a2a2a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.cabinet-menu a {
+  padding: 9px 12px;
+}
+
+.cabinet-menu a.is-current,
+.cabinet-dock a.is-current {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.cabinet-dock {
+  display: none;
+}
+
+.cabinet-main h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.045em;
+}
+
+.cabinet-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cabinet-metrics article {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px;
+}
+
+.cabinet-metrics span,
+.cabinet-metrics small,
+.cabinet-copy {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cabinet-metrics strong {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+
+.cabinet-block {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cabinet-block h2,
+.cabinet-orders h1 {
+  font-size: 22px;
+}
+
+.cabinet-steps,
+.cabinet-rules {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cabinet-pay {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 120px;
+  gap: 12px;
+  align-items: end;
+}
+
+.cabinet-pay .form-actions {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  .site-shell:has(.cabinet-shell) .site-footer {
+    display: none;
+  }
+
+  .cabinet-shell {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .cabinet-identity {
+    grid-template-columns: 52px minmax(0, 1fr);
+    margin-bottom: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .cabinet-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .cabinet-menu {
+    display: none;
+  }
+
+  .cabinet-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #2a2a2a;
+    background: #111;
+  }
+
+  .cabinet-dock a {
+    min-height: 44px;
+    padding: 8px 4px;
+    color: #d5d5d5;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .cabinet-metrics {
+    gap: 8px;
+  }
+
+  .cabinet-metrics article {
+    padding: 12px 10px;
+  }
+
+  .cabinet-metrics span,
+  .cabinet-metrics small {
+    font-size: 11px;
+  }
+
+  .cabinet-metrics strong {
+    font-size: 20px;
+  }
+
+  .cabinet-pay {
+    grid-template-columns: 1fr;
+  }
+}

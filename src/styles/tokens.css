@@ -1,0 +1,31 @@
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: Montserrat, Arial, sans-serif;
+  color: #181818;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #171717;
+  --ink-soft: #252525;
+  --yellow: #ffd400;
+  --yellow-hover: #edc400;
+  --muted: #737373;
+  --line: #e8e8e8;
+  --page-width: 1200px;
+}

@@ -1,0 +1,723 @@
+.site-shell:has(.carshare-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.site-shell:has(.carshare-page) main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.site-shell:has(.carshare-page) .site-footer {
+  display: none;
+}
+
+.carshare-page {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #f6f6f6;
+}
+
+.carshare-stage {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.carshare-panel {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+
+.carshare-tools {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.carshare-tools h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.carshare-lead,
+.carshare-hint,
+.carshare-empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.carshare-lead {
+  margin: 8px 0 12px;
+}
+
+.carshare-steps {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.carshare-steps li + li {
+  margin-top: 4px;
+}
+
+.carshare-field,
+.carshare-filters label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.carshare-field input,
+.carshare-filters select {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.carshare-field input {
+  padding: 0 10px;
+}
+
+.carshare-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.carshare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.carshare-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.carshare-chips button.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.carshare-chips i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cfcfcf;
+}
+
+.carshare-chips i[data-status='free'] { background: #1f9d55; }
+.carshare-chips i[data-status='busy'] { background: #e23b32; }
+
+.kind-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kind-nav button {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.kind-nav button:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.kind-nav img {
+  width: 34px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.kind-nav em {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 11px;
+}
+
+.kind-nav button.is-on {
+  border-color: var(--ink);
+  background: #171717;
+  color: #fff;
+}
+
+.kind-nav button.is-on em {
+  color: #ffd400;
+}
+
+.carshare-wide {
+  width: 100%;
+}
+
+.carshare-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.car-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.car-row img {
+  width: 54px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.car-row:hover,
+.car-row:focus-visible,
+.car-row.is-selected {
+  background: #fff8ea;
+}
+
+.car-row strong,
+.carshare-card h2 {
+  display: block;
+  font-size: 14px;
+}
+
+.car-row small,
+.carshare-card-title p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.car-row em {
+  color: #9a5a12;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.car-swatch {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+}
+
+.carshare-card {
+  padding: 16px;
+}
+
+.carshare-card-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.carshare-card-title .car-swatch {
+  width: 28px;
+  height: 28px;
+}
+
+.carshare-card h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.carshare-card-title p,
+.carshare-status,
+.carshare-hint,
+.carshare-notice {
+  margin: 2px 0 0;
+}
+
+.carshare-status {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #fff1e4;
+  color: #9a4b08;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.carshare-status[data-status='reserved'] {
+  background: #e8efff;
+  color: #1d4fae;
+}
+
+.carshare-status[data-status='rented'] {
+  background: #f1f1f1;
+  color: #555;
+}
+
+.carshare-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 14px 0;
+}
+
+.carshare-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.carshare-facts dt {
+  color: var(--muted);
+}
+
+.carshare-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.carshare-notice {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: #fff6cc;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.carshare-hint {
+  margin-top: 10px;
+}
+
+.carshare-empty {
+  padding: 16px;
+}
+
+.carshare-map-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 280px;
+  height: 100%;
+  background: #d9e2ea;
+  overflow: hidden;
+}
+
+.carshare-map {
+  width: 100%;
+  height: 100%;
+}
+
+.carshare-map [class*='ground-pane'] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.carshare-markers {
+  position: absolute;
+  inset: 0;
+}
+
+.carshare-markers {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.carshare-map-note,
+.carshare-float {
+  position: absolute;
+  z-index: 3;
+}
+
+.carshare-map-note {
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carshare-float {
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: calc(100% - 70px);
+}
+
+.carshare-float .button {
+  min-height: 36px;
+  padding: 0 12px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.carshare-geo {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+}
+
+.user-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.user-marker span {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1d4ed8;
+  box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.22);
+  transform: translate(-50%, -50%);
+}
+
+.user-marker small {
+  margin-top: 8px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  transform: translateX(-50%);
+}
+
+.car-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.car-marker.is-selected {
+  z-index: 4;
+}
+
+.car-marker__hit {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -70%);
+}
+
+.car-marker__ring {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--status, #ff7a18);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--status, #ff7a18) 18%, transparent);
+  transform: translateX(-50%);
+}
+
+.car-marker[data-status='free'] { --status: #1f9d55; }
+.car-marker[data-status='busy'] { --status: #e23b32; }
+
+.car-marker.is-selected .car-marker__ring {
+  width: 48px;
+  height: 48px;
+  border-width: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--status) 22%, transparent);
+}
+
+.car-marker__sprite {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 34px;
+  margin-top: 4px;
+  object-fit: contain;
+  transform-origin: center 70%;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+}
+
+.carshare-markers.is-far .car-marker__sprite,
+.carshare-markers.is-far .car-marker__plate {
+  display: none;
+}
+
+.carshare-markers.is-far .car-marker__hit {
+  width: 22px;
+}
+
+.carshare-markers.is-far .car-marker__ring,
+.carshare-markers.is-far .car-marker.is-selected .car-marker__ring {
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  background: var(--status);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.carshare-markers.is-far .car-marker.is-selected .car-marker__ring {
+  width: 14px;
+  height: 14px;
+}
+
+.fleet-popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+  width: 214px;
+  padding: 10px;
+  border: 2px solid var(--status, #1f9d55);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+
+.fleet-popup.is-ordering {
+  width: 260px;
+  grid-template-columns: 1fr;
+}
+
+.fleet-popup.is-ordering img {
+  display: none;
+}
+
+.fleet-order {
+  display: grid;
+  gap: 6px;
+}
+
+.fleet-order label {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fleet-order input[type='text'],
+.fleet-order input:not([type='checkbox']) {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 500;
+}
+
+.fleet-order-check {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600 !important;
+}
+
+.drop-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid #171717;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.fleet-popup[data-status='free'] { --status: #1f9d55; }
+.fleet-popup[data-status='busy'] { --status: #e23b32; }
+
+.fleet-popup img {
+  width: 72px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.fleet-popup strong {
+  display: block;
+  font-size: 13px;
+}
+
+.fleet-popup p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.fleet-popup-status {
+  color: var(--status) !important;
+  font-weight: 800;
+}
+
+.fleet-popup .button {
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.fleet-popup-note {
+  color: var(--ink) !important;
+}
+
+.fleet-popup-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.car-marker__plate {
+  display: none;
+  margin-top: 3px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.carshare-markers.is-close .car-marker__plate,
+.car-marker.is-selected .car-marker__plate {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .carshare-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .carshare-map-wrap {
+    position: relative;
+    flex: 1 1 46%;
+    min-height: 240px;
+    order: -1;
+  }
+
+  .carshare-panel {
+    position: relative;
+    flex: 1 1 54%;
+    max-height: none;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .carshare-tools {
+    padding-top: 12px;
+  }
+
+  .carshare-tools h1 {
+    font-size: 22px;
+  }
+
+  .carshare-float {
+    top: 8px;
+    left: 8px;
+  }
+}
