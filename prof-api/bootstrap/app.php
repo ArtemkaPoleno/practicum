@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'driver' => \App\Http\Middleware\DriverMiddleware::class,
             'customer' => \App\Http\Middleware\CustomerMiddleware::class,
+            'loader' => \App\Http\Middleware\LoaderMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

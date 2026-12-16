@@ -10,7 +10,7 @@ class RoleController extends Controller
     {
         // Валидируем входящие данные
         $request->validate([
-            'role' => 'required|in:customer,driver'
+            'role' => 'required|in:customer,driver,loader'
         ]);
 
         $user = $request->user();
